@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mfd-wrapper" style="max-width: 500px; margin: 60px auto;">
+    <div class="info-content-box">
+        <div class="box-header">
+            <span class="dot"></span> DATABASE_ENROLLMENT: NEW_PILOT
+        </div>
+        <div class="text-block">
+            <form method="post" class="mfd-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="spec-item" style="margin-bottom: 20px;">
+                        <label class="mfd-label">{{ field.label|upper }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <p class="system-status" style="color: #ff0000; font-size: 0.65rem; margin-top: 5px;">
+                                ERROR: {{ field.errors.0 }}
+                            </p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="order-btn" style="width: 100%; border: none; cursor: pointer;">
+                    INITIALIZE_PROFILE
+                </button>
+            </form>
+            <div style="margin-top: 20px; font-size: 0.7rem; text-align: center;">
+                ALREADY ENROLLED? <a href="{% url 'login' %}" style="color: #ff0000; text-decoration: none;">SYSTEM_ACCESS</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

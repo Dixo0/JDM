@@ -1,0 +1,823 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumar+One&family=Inter:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
+
+/* --- ГЛОБАЛЬНЫЕ НАСТРОЙКИ --- */
+:root {
+    --jdm-red: #ff0000;
+    --dark-bg: #0a0a0a;
+    --card-bg: #1a1a1a;
+    --menu-width: 80px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--dark-bg);
+    background-image: url('../images/main.jpg'); 
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: -1;
+}
+
+/* --- ЛЕВОЕ МЕНЮ (Side Nav) --- */
+.side-nav {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: var(--menu-width);
+    background: rgba(0, 0, 0, 0.95);
+    border-right: 2px solid var(--jdm-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    z-index: 1000;
+}
+
+.profile-icon img {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-bottom: 40px;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links li {
+    margin: 25px 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--jdm-red);
+    text-shadow: 0 0 10px var(--jdm-red);
+}
+
+/* Схема КПП */
+.shifter-box img {
+    width: 60px;
+    filter: invert(1);
+    opacity: 0.6;
+    margin-bottom: 20px;
+}
+
+.main-wrapper {
+    padding-left: calc(var(--menu-width) + 20px); /* Тот самый отступ от меню */
+    padding-top: 60px;
+}
+
+.top-garage-header {
+    width: 100%;
+    margin-bottom: 20px;
+    padding-left: 20px; /* Небольшой зазор от края фильтра */
+}
+
+/* --- ГАРАЖ: КАРТОЧКИ --- */
+.garage-layout {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 40px;
+}
+
+/* --- ЗАГОЛОК (ЖЁСТКО СЛЕВА) --- */
+.garage-content {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.glitch-text {
+    font-family: 'Kumar One', cursive;
+    font-size: 3rem;
+    letter-spacing: 5px;
+    color: white;
+    text-transform: uppercase;
+    text-align: left;
+    margin: 0 0 40px 0;
+    text-shadow: 3px 3px 0px var(--jdm-red);
+}
+
+/* --- ФИЛЬТР (ЦЕНТРИРОВАНИЕ ТЕКСТА) --- */
+.filter-sidebar {
+    width: 320px !important; /* Делаем пошире, чтобы не было тесно */
+    background: 
+        linear-gradient(rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.98)), 
+        url('../images/waves.webp');
+    background-size: cover;
+    background-blend-mode: luminosity;
+    
+    /* Убираем рамку вокруг, оставляем только полоску слева */
+    border: 1px solid rgba(255, 255, 255, 0.05); 
+    border-left: 3px solid var(--jdm-red); 
+    
+    border-radius: 4px;
+    padding: 30px 20px; /* Увеличили внутренние отступы */
+    box-shadow: 15px 0 40px rgba(0, 0, 0, 0.7);
+    position: sticky;
+    top: 40px;
+}
+
+/* Удаляем псевдоэлементы, которые могли дублировать красный неон */
+.filter-sidebar::before, .filter-sidebar::after {
+    display: none !important;
+}
+
+/* Чтобы текст точно читался поверх волн */
+.filter-group {
+    margin-bottom: 10px; /* Больше места между категориями */
+}
+
+.filter-group label {
+    display: block;
+    color: var(--jdm-red);
+    font-family: 'Kumar One', cursive; /* Меняем на строгий Inter */
+    font-weight: 200;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: none; /* Убираем свечение, чтобы было чище */
+}
+
+.gothic-form select {
+    font-family: 'Inter', sans-serif;
+    background: #1a1a1a;
+    color: white;
+    border: 1px solid #333;
+    padding: 12px;
+    width: 100%;
+    margin-bottom: 25px;
+    appearance: none;
+    text-align: center;
+    text-align-last: center; /* Текст выбора по центру */
+}
+
+/* Кнопка поиска */
+.apply-btn {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 2px solid var(--jdm-red);
+    color: white;
+    font-family: 'Kumar One', cursive;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.apply-btn:hover {
+    background: var(--jdm-red);
+    color: black;
+}
+
+/* --- КАРТОЧКА (CARBON EDITION) --- */
+.car-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.wide-card {
+    display: flex !important;
+    width: 100% !important;
+    height: 300px;
+    background: #050505;
+    border: 1px solid #222;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.4s ease;
+    text-decoration: none;
+}
+
+/* Левая часть с тачкой */
+.card-image-side {
+    flex: 0 0 45%;
+    position: relative !important;
+    height: 300px;
+    background: #000;
+    overflow: hidden;
+}
+
+/* Базовый слой для всех картинок */
+.card-image-side img {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out !important;
+}
+
+/* СЛОИ (Z-INDEX) */
+.img-front {
+    z-index: 10 !important; /* Устанавливаем четкий приоритет */
+    opacity: 1 !important;
+}
+
+.img-back {
+    z-index: 5 !important; /* Эта картинка сидит ПОД первой */
+    opacity: 0 !important;
+}
+
+/* --- МАГИЯ ХОВЕРА (когда наводим на ВСЮ карточку) --- */
+.wide-card:hover .img-front {
+    opacity: 0 !important; /* Передняя исчезает */
+}
+
+.wide-card:hover .img-back {
+    opacity: 1 !important; /* Задняя проявляется */
+}
+
+/* Правая часть — теперь всё в одну колонку и без мусора */
+.card-info-side {
+    flex: 1;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 20;
+    background: linear-gradient(90deg, #0a0a0a 20%, rgba(10, 10, 10, 0.6) 100%), 
+                url('../images/carbon.png') center/cover;
+    overflow: hidden;
+}
+
+/* Иероглиф — отправляем его ЧЕТКО на задний план */
+.kanji-decor {
+    position: absolute;
+    right: -10px;
+    bottom: -30px;
+    font-size: 12rem;
+    color: rgba(255, 0, 0, 0.08) !important; /* Очень прозрачный красный */
+    font-weight: 900;
+    z-index: -1; 
+    pointer-events: none;
+    user-select: none;
+}
+
+.blueprint-img {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 140px;
+    height: 140px;
+    background: url('https://raw.githubusercontent.com/google/material-design-icons/master/png/action/settings/materialicons/48dp/1x/baseline_settings_black_48dp.png') no-repeat center/contain;
+    filter: invert(1) opacity(0.1);
+    z-index: -1;
+}
+
+.model-name {
+    font-family: 'Kumar One', cursive;
+    font-size: 2.2rem;
+    color: #fff;
+    margin: 5px 0;
+    text-transform: uppercase;
+}
+
+.brand-tag {
+    color: var(--jdm-red);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+}
+
+.card-stats {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.year-badge {
+    border: 1px solid #444;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.engine-code {
+    border: 1px solid #444;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.card-info { padding: 20px; }
+.card-info h3 { margin: 0; font-size: 22px; text-transform: uppercase; }
+.card-info p { color: #888; margin-top: 5px; }
+
+.detail-container {
+    background: #000;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3D ОКНО (СНОВА СВЕРХУ) */
+#canvas-container {
+    width: 100%;
+    height: 70vh; /* Занимает 70% экрана, чтобы инфа снизу чуть выглядывала */
+    position: relative;
+    z-index: 10;
+    background: #000;
+}
+
+/* ПЛАВНЫЙ ПЕРЕХОД ОТ 3D К ИНФЕ */
+#canvas-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px; /* Длина градиента */
+    background: linear-gradient(to bottom, transparent, var(--mfd-bg));
+    pointer-events: none; /* Чтобы можно было крутить тачку через градиент */
+    z-index: 11;
+}
+
+#loader-line {
+    background: rgba(255, 0, 0, 0.5); /* Тусклая, чтобы не отвлекала */
+}
+
+/* ОБЕРТКА ИНФОРМАЦИИ */
+.mfd-wrapper {
+    position: relative;
+    z-index: 12;
+    background: var(--mfd-bg);
+    padding: 60px 20px;
+    margin-top: -20px; /* Слегка заезжаем под градиент для бесшовности */
+    border-top: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+/* ЗАГОЛОВОК */
+.spec-header {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.brand-line h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.mfd-divider {
+    background: linear-gradient(90deg, transparent, var(--nismo-red), transparent); /* Более сочная линия */
+}
+
+.spec-item {
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.spec-item:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+.brand-line h1 span {
+    color: var(--nismo-red);
+}
+
+.system-status {
+    font-family: 'Roboto Mono', monospace;
+    color: var(--nismo-red);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+/* СЕТКА ХАРАКТЕРИСТИК */
+.specs-grid {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.spec-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid #222;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.spec-item:hover {
+    border-color: var(--nismo-red);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.1);
+}
+
+.spec-item label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    color: #666;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.spec-item p {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.spec-item.highlight p {
+    color: var(--nismo-red);
+}
+
+/* Линия сканирования (эффект монитора) */
+.scan-line {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: rgba(255, 0, 0, 0.2);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+.order-btn {
+    animation: pulseNismo 2s infinite;
+}
+
+@keyframes pulseNismo {
+    0% { background: #ff0000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.7); }
+    50% { background: #fff; color: #000; box-shadow: 0 0 30px rgba(255, 255, 255, 0.9); }
+    100% { background: #ff0000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.7); font-size: 1.1rem; }
+}
+
+/* БОКС С ИСТОРИЕЙ */
+.info-content-box {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 1px solid #222;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.box-header {
+    background: #111;
+    padding: 10px 20px;
+    border-bottom: 1px solid #222;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--nismo-red);
+    font-size: 0.9rem;
+}
+
+.text-block {
+    padding: 30px;
+    line-height: 1.8;
+    color: #aaa;
+}
+
+/* КНОПКА ЗАКАЗА */
+.action-area {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.order-btn {
+    display: inline-block;
+    padding: 20px 80px;
+    background: var(--nismo-red);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .spec-header { flex-direction: column; align-items: flex-start; }
+    .brand-line h1 { font-size: 1.8rem; }
+    #canvas-container { height: 40vh; }
+}
+
+/* --- КУЗОВ СЛАЙДЕРА (Линия) --- */
+.noUi-target {
+    background: #333 !important;
+    border: none !important;
+    height: 4px !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    margin: 40px 10px 20px 10px; /* Даем место движкам */
+}
+
+/* --- ТУРБО-ПОЛОСКА (Выделенный диапазон) --- */
+.noUi-connect {
+    background: var(--jdm-red) !important;
+    box-shadow: 0 0 12px var(--jdm-red);
+}
+
+/* --- ТЕ САМЫЕ ДВИЖКИ (Ручки) --- */
+.noUi-handle {
+    width: 35px !important;
+    height: 35px !important;
+    right: -17px !important; /* Центрируем мотор по линии */
+    top: -16px !important;
+    background: url('https://cdn-icons-png.flaticon.com/512/2061/2061956.png') no-repeat center !important;
+    background-size: contain !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    filter: drop-shadow(0 0 8px var(--jdm-red));
+    transition: transform 0.2s, filter 0.3s;
+}
+
+/* Чтобы движок "газовал" при наведении */
+.noUi-handle:hover {
+    transform: scale(1.2) rotate(-5deg);
+    filter: drop-shadow(0 0 15px var(--jdm-red)) brightness(1.2);
+}
+
+/* Убираем дефолтные "полоски" внутри ручек библиотеки */
+.noUi-handle::before, .noUi-handle::after {
+    display: none !important;
+}
+
+/* Фикс для отображения цены над слайдером */
+.price-display {
+    text-align: center;
+    font-family: 'Kumar One', cursive;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.profile-section {
+    margin-bottom: 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-icon {
+    width: 50px;
+    height: 50px;
+    display: block;
+    transition: 0.3s;
+    filter: grayscale(100%);
+}
+
+.profile-icon.active {
+    filter: grayscale(0%);
+    border: 1px solid rgba(255, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.profile-icon:hover {
+    filter: drop-shadow(0 0 10px #ff0000);
+    transform: scale(1.1);
+}
+
+.user-status-dot {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 10px;
+    height: 10px;
+    background: #00ff00;
+    border-radius: 50%;
+    border: 2px solid #000;
+    box-shadow: 0 0 5px #00ff00;
+}
+
+.logout-li {
+    margin-top: 20px;
+    border-top: 1px solid #222;
+    padding-top: 10px;
+}
+
+.logout-li a:hover {
+    color: #fff !important;
+}
+
+.warning-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #ff0000;
+    margin-bottom: 15px;
+}
+
+.auth-redirect .sub-text {
+    margin-top: 15px;
+    font-size: 0.65rem;
+    font-family: 'Roboto Mono', monospace;
+    color: #444;
+}
+
+.auth-redirect .sub-text a {
+    color: #888;
+    text-decoration: underline;
+}
+
+.auth-redirect .sub-text a:hover {
+    color: #ff0000;
+}
+
+.highlight-link {
+    color: #ff0000 !important;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+.nav-divider {
+    height: 1px;
+    background: #222;
+    margin: 20px 0;
+}
+
+.mfd-form input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid #222;
+    color: #fff;
+    font-family: 'Roboto Mono', monospace;
+    outline: none;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+.mfd-form input:focus {
+    border-color: #ff0000;
+    background: rgba(255, 0, 0, 0.05);
+}
+
+.mfd-form ul { /* Ошибки валидации пароля */
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    font-size: 0.65rem;
+    color: #444;
+}
+
+/* --- ОСНОВНОЙ КОНТЕЙНЕР ДАШБОРДА --- */
+.pilot-dashboard {
+    background-image: 
+        linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.4)),
+        url('../images/your-background.jpg'); /* Твой фон с волной */
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* Консоль логов */
+.terminal-box {
+    flex: 2;
+    background: rgba(5, 5, 5, 0.95) !important;
+    border: 1px solid #222 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Боковые карточки */
+.side-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat-mini-card {
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #222;
+    border-right: 3px solid var(--nismo-red);
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.stat-mini-card:hover {
+    background: rgba(255, 0, 0, 0.05);
+    transform: translateX(-5px);
+}
+
+/* --- ЭФФЕКТ ГЛИТЧА ДЛЯ ЗАГОЛОВКА --- */
+.glitch {
+    position: relative;
+    color: white;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.glitch:hover::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff0000;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 20px, 0); }
+    100% { clip: rect(80px, 9999px, 90px, 0); }
+}
+
+/* Простой профиль - фиксы */
+.simple-profile {
+    max-width: 1000px !important;
+    margin: 100px auto !important;
+    background: rgba(0, 0, 0, 0.9) !important;
+    border-top: 2px solid var(--nismo-red) !important;
+}
+
+.simple-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    margin-bottom: 30px;
+}
+
+.status-active {
+    color: #00ff00;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.logout-fix {
+    padding: 15px 50px !important;
+    font-size: 0.8rem !important;
+}
+
+.garage-preview {
+    border: 1px solid #222;
+    background: #050505 !important;
+}
+
+.archive-section {
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.archive-section p {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.6;
+    border-left: 2px solid var(--nismo-red);
+    padding-left: 15px;
+}
+
+/* 3. Исправляем кнопку INITIALIZE_PAYMENT (чтобы не улетала за край) */
+.btn-action.pay {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 10px 0;
+    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+}
+
+/* 4. Центрируем прогресс-бар этапов */
+.progress-track {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* 5. Фикс для боковой панели с логами */
+.side-panel {
+    position: sticky; /* Чтобы логи "ехали" за экраном при скролле */
+    top: 20px;
+}
+
+/* 6. Убираем лишние отступы у блоков, если они вложены в base.html */
+main, .content-wrapper {
+    padding: 0 !important;
+    max-width: none !important;
+}

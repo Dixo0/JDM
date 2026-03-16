@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="nismo-profile-wrapper">
+    <div class="terminal-scanline"></div>
+    
+    <div class="terminal-container">
+        <header class="t-header">
+            <div class="t-pilot-info">
+                <div class="t-badge">LEVEL: ELITE_TUNER</div>
+                <h1 class="t-title">PILOT_ID: <span class="t-red">{{ user.username|upper }}</span></h1>
+                <div class="t-meta">
+                    <span class="t-status">● SYSTEM_READY</span> | 
+                    <span>DEPLOYED: {{ user.date_joined|date:"Y.m.d" }}</span> | 
+                    <span>PROTOCOL: NISMO_V4</span> | 
+                    <span>SECURE_LINK: AES-256</span>
+                </div>
+            </div>
+            <div class="t-stats">
+                <div class="t-stat-box">
+                    <label>UPLINK_TIME</label>
+                    <div id="session-timer">00:00:00</div>
+                </div>
+                <div class="t-stat-box">
+                    <label>ACTIVE_CONTRACTS</label>
+                    <div>{{ orders.count }}</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="t-grid">
+            <main class="t-main">
+                <h2 class="t-panel-label">> CURRENT_OPERATIONS</h2>
+                {% for order in orders %}
+                <div class="t-card">
+                    <div class="t-card-header">
+                        <span class="t-ref">REF_NO: #{{ order.id|stringformat:"04d" }}</span>
+                        <h2 class="t-car">{{ order.car.brand|upper }} {{ order.car.model_name|upper }}</h2>
+                    </div>
+
+                    <div class="t-steps">
+                        <div class="t-step active"><span>01</span> ORDER</div>
+                        <div class="t-step {% if order.payment_status != 'waiting' %}active{% endif %}"><span>02</span> DEPOSIT</div>
+                        <div class="t-step {% if order.status != 'searching' %}active{% endif %}"><span>03</span> AUCTION</div>
+                        <div class="t-step {% if order.status == 'delivered' %}active{% endif %}"><span>04</span> DELIVERY</div>
+                    </div>
+
+                    <div class="t-card-footer">
+                        <div class="t-footer-info">
+                            <div class="t-phase">
+                                <span class="t-dim">PHASE:</span> 
+                                <span class="t-green">> {{ order.get_status_display|upper }}</span>
+                            </div>
+                            {% if order.payment_status != 'waiting' %}
+                                <a href="#" class="t-link">> VIEW_BLOCKCHAIN_RECEIPT_#{{ order.id }}</a>
+                            {% endif %}
+                        </div>
+                        <div class="t-footer-actions">
+                            {% if order.payment_status == 'waiting' %}
+                                <a href="{% url 'payment_init' order.id %}" class="t-btn-red">INITIALIZE_DEPOSIT</a>
+                            {% else %}
+                                <div class="t-verified-tag">PAYMENT_VERIFIED</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </main>
+
+            <aside class="t-side">
+                <div class="t-log-box">
+                    <h2 class="t-panel-label">> SYSTEM_LOGS</h2>
+                    <div id="terminal-logs" class="t-log-display"></div>
+                </div>
+                <div class="t-controls">
+                    <div class="t-control-label">SYSTEM_CONTROL</div>
+                    <a href="{% url 'garage' %}" class="t-side-link">> ACCESS_GARAGE</a>
+                    <a href="{% url 'logout' %}" class="t-side-link t-logout">> TERMINATE_SESSION</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Изоляция и отступ от левой навигации */
+    .nismo-profile-wrapper {
+        all: unset;
+        display: block;
+        background: #000;
+        color: #fff;
+        font-family: 'Orbitron', sans-serif;
+        min-height: 100vh;
+        margin-left: 70px; /* ЭТОТ ОТСТУП УБЕРЕТ НАЕЗД МЕНЮ */
+        padding: 40px;
+        position: relative;
+        box-sizing: border-box;
+    }
+
+    .nismo-profile-wrapper * { box-sizing: border-box; }
+
+    /* Шапка */
+    .t-header {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #333;
+        padding-bottom: 20px;
+        margin-bottom: 40px;
+    }
+    .t-badge { font-size: 10px; color: #ff4655; border: 1px solid #ff4655; width: fit-content; padding: 2px 5px; margin-bottom: 10px; }
+    .t-title { font-size: 28px; margin: 0; }
+    .t-red { color: #ff4655; text-shadow: 0 0 10px rgba(255, 70, 85, 0.5); }
+    .t-meta { font-size: 11px; color: #666; margin-top: 10px; font-family: monospace; }
+    .t-status { color: #00ff00; }
+
+    .t-stats { display: flex; gap: 30px; text-align: right; }
+    .t-stat-box label { display: block; font-size: 9px; color: #444; }
+    .t-stat-box div { font-size: 18px; color: #fff; }
+
+    /* Сетка */
+    .t-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 320px !important;
+        gap: 40px !important;
+    }
+
+    .t-panel-label { font-size: 11px; color: #222; margin-bottom: 20px; }
+
+    /* Карточки */
+    .t-card {
+        background: #050505;
+        border: 1px solid #111;
+        border-left: 3px solid #ff4655;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+    .t-ref { font-size: 10px; color: #333; font-family: monospace; }
+    .t-car { font-size: 22px; margin: 10px 0 25px 0; letter-spacing: 1px; }
+
+    /* Степпер */
+    .t-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid #111;
+        border-bottom: 1px solid #111;
+        padding: 15px 0;
+        margin-bottom: 20px;
+    }
+    .t-step { font-size: 9px; color: #222; text-align: left; }
+    .t-step span { display: block; font-size: 11px; margin-bottom: 4px; }
+    .t-step.active { color: #00ff00; }
+
+    /* Футер карточки */
+    .t-card-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+    .t-dim { color: #444; font-size: 10px; }
+    .t-green { color: #00ff00; font-family: monospace; font-size: 11px; }
+    .t-link { display: block; font-size: 10px; color: #4b3d8c; text-decoration: none; margin-top: 5px; }
+
+    .t-btn-red {
+        background: #ff4655;
+        color: #fff;
+        padding: 10px 20px;
+        font-size: 10px;
+        font-weight: bold;
+        text-decoration: none;
+        clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    }
+    .t-verified-tag { border: 1px solid #00ff00; color: #00ff00; padding: 5px 10px; font-size: 10px; }
+
+    /* Логи */
+    .t-log-display {
+        background: #020202;
+        border: 1px solid #111;
+        border-left: 2px solid #00ff00;
+        height: 300px;
+        padding: 15px;
+        overflow-y: auto;
+        font-family: monospace;
+        font-size: 10px;
+        color: #00ff00;
+    }
+    .t-log-line { margin-bottom: 5px; opacity: 0.8; }
+
+    /* Боковое меню управления */
+    .t-controls { margin-top: 30px; }
+    .t-control-label { font-size: 10px; color: #222; margin-bottom: 10px; }
+    .t-side-link {
+        display: block;
+        padding: 10px;
+        border: 1px solid #111;
+        color: #444;
+        text-decoration: none;
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+    .t-side-link:hover { color: #fff; border-color: #333; }
+    .t-logout:hover { color: #ff4655; border-color: #ff4655; }
+
+    .terminal-scanline {
+        position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+        background: rgba(255, 70, 85, 0.03); pointer-events: none; z-index: 100;
+        animation: scanline 8s linear infinite;
+    }
+    @keyframes scanline { 0% { top: 0; } 100% { top: 100%; } }
+</style>
+
+<script>
+    // Timer
+    let seconds = 0;
+    setInterval(() => {
+        seconds++;
+        let h = Math.floor(seconds / 3600).toString().padStart(2,'0');
+        let m = Math.floor((seconds % 3600) / 60).toString().padStart(2,'0');
+        let s = (seconds % 60).toString().padStart(2,'0');
+        document.getElementById('session-timer').innerText = `${h}:${m}:${s}`;
+    }, 1000);
+
+    // Fake Logs
+    const logLines = ["INITIALIZING SECURE LINK...", "SYNCING_CONTRACTS...", "STATUS: STABLE", "READY."];
+    const container = document.getElementById('terminal-logs');
+    logLines.forEach((text, i) => {
+        setTimeout(() => {
+            const div = document.createElement('div');
+            div.className = 't-log-line';
+            div.innerText = `> ${text}`;
+            container.appendChild(div);
+        }, i * 600);
+    });
+</script>
+{% endblock %}

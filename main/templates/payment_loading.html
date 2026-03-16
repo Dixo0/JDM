@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="nismo-gateway-container">
+    <div class="terminal-scanline"></div>
+    
+    <header class="gateway-header">
+        <h1 class="glitch-text">SECURE_DEPOSIT_GATEWAY</h1>
+        <div class="auth-tag">> SYSTEM_AUTH_OK // REQUEST_{{ order.id|stringformat:"06d" }}</div>
+    </header>
+
+    <div class="payment-layout">
+        <form method="POST" action="{% url 'payment_processing' order.id %}" id="payment-form">
+            {% csrf_token %}
+            
+            <div class="bank-card-body">
+                <div class="card-glass-effect"></div>
+                
+                <div class="card-top">
+                    <div class="card-chip">
+                        <div class="chip-line"></div><div class="chip-line"></div>
+                        <div class="chip-line"></div><div class="chip-line"></div>
+                    </div>
+                    <div class="contactless-icon">
+                        <span>)))</span>
+                    </div>
+                </div>
+
+                <div class="card-mid">
+                    <label class="card-input-label">CARD_NUMBER</label>
+                    <input type="text" id="card_num" name="card_number" 
+                           class="card-number-field" placeholder="0000 0000 0000 0000" 
+                           maxlength="19" required>
+                </div>
+
+                <div class="card-bottom">
+                    <div class="card-info-group">
+                        <label class="card-input-label">EXP_DATE</label>
+                        <input type="text" id="exp_date" name="exp_date" 
+                               class="card-small-field" placeholder="MM/YY" 
+                               maxlength="5" required>
+                    </div>
+                    <div class="card-info-group">
+                        <label class="card-input-label">CVV/CVC</label>
+                        <input type="password" name="cvv" 
+                               class="card-small-field" placeholder="***" 
+                               maxlength="3" required>
+                    </div>
+                    <div class="card-brand-logo">
+                        <span class="nismo-logo-text">NISMO</span>
+                        <span class="pay-sub">PAY</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="execute-btn">
+                <span class="btn-glitch"></span>
+                CONFIRM_AND_EXECUTE
+            </button>
+        </form>
+
+        <div class="order-summary-panel">
+            <div class="panel-deco"></div>
+            <h3 class="summary-title">TRANSACTION_DETAILS</h3>
+            <div class="summary-row">
+                <span>ASSET:</span>
+                <span class="val">{{ order.car.brand|upper }} {{ order.car.model_name|upper }}</span>
+            </div>
+            <div class="summary-row">
+                <span>OPERATOR:</span>
+                <span class="val">{{ user.username|upper }}</span>
+            </div>
+            <div class="summary-row total">
+                <span>DEPOSIT:</span>
+                <span class="val accent">50,000 ¥</span>
+            </div>
+            <div class="status-monitor">
+                <p class="blink">> WAITING_FOR_INPUT...</p>
+                <p>> ENCRYPTION_ACTIVE: AES-256</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Глобальный контейнер */
+    .nismo-gateway-container {
+        min-height: 100vh;
+        background: #000;
+        color: #fff;
+        font-family: 'Orbitron', sans-serif;
+        padding: 60px 40px 40px 140px;
+        box-sizing: border-box;
+    }
+
+    .payment-layout {
+        display: flex;
+        gap: 50px;
+        justify-content: center;
+        align-items: flex-start;
+        margin-top: 50px;
+    }
+
+    /* СТИЛИЗАЦИЯ КАРТЫ */
+    .bank-card-body {
+        width: 450px;
+        height: 270px;
+        background: linear-gradient(135deg, #151515 0%, #0a0a0a 100%);
+        border: 1px solid #252525;
+        border-radius: 18px;
+        position: relative;
+        padding: 30px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 20px rgba(255, 70, 85, 0.1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .card-glass-effect {
+        position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.03) 50%, transparent 55%);
+        pointer-events: none;
+    }
+
+    /* Чип и бесконтакт */
+    .card-chip {
+        width: 55px; height: 42px;
+        background: linear-gradient(135deg, #444 0%, #222 100%);
+        border-radius: 6px;
+        border: 1px solid #555;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 5px;
+    }
+    .chip-line { border: 0.5px solid rgba(255,255,255,0.1); border-radius: 2px; }
+    .contactless-icon { color: #333; font-size: 18px; font-weight: bold; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+
+    /* Поля ввода на карте */
+    .card-input-label {
+        display: block; font-size: 9px; color: #ff4655; margin-bottom: 5px; letter-spacing: 2px;
+    }
+    .card-number-field {
+        width: 100%; background: transparent; border: none; border-bottom: 1px solid #222;
+        color: #fff; font-size: 24px; font-family: 'Courier New', monospace; letter-spacing: 3px;
+        outline: none; padding: 5px 0;
+    }
+    .card-small-field {
+        width: 80px; background: transparent; border: none; border-bottom: 1px solid #222;
+        color: #fff; font-size: 18px; font-family: 'Courier New', monospace; outline: none;
+    }
+
+    .card-bottom { display: flex; gap: 30px; align-items: flex-end; }
+    .card-brand-logo { margin-left: auto; text-align: right; }
+    .nismo-logo-text { font-size: 22px; font-weight: 900; color: #fff; display: block; line-height: 1; }
+    .pay-sub { color: #ff4655; font-size: 12px; font-weight: bold; }
+
+    /* КНОПКА */
+    .execute-btn {
+        width: 100%; height: 65px; background: #ff4655; border: none; color: #fff;
+        margin-top: 30px; font-family: 'Orbitron', sans-serif; font-weight: 900;
+        cursor: pointer; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0% 100%);
+        transition: 0.3s; font-size: 16px;
+    }
+    .execute-btn:hover { background: #fff; color: #000; box-shadow: 0 0 20px #fff; }
+
+    /* ПАНЕЛЬ ИТОГОВ */
+    .order-summary-panel {
+        width: 350px; background: #080808; border: 1px solid #151515; padding: 30px;
+        position: relative;
+    }
+    .summary-title { font-size: 14px; color: #ff4655; margin-bottom: 25px; border-bottom: 1px solid #222; padding-bottom: 10px; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 12px; }
+    .summary-row .val { color: #eee; }
+    .summary-row.total { margin-top: 30px; padding-top: 15px; border-top: 1px dashed #333; }
+    .accent { color: #ff4655; font-size: 20px; font-weight: bold; }
+
+    .status-monitor { margin-top: 40px; font-size: 10px; color: #444; font-family: monospace; }
+    .blink { animation: blinker 1s linear infinite; color: #ff4655; }
+    @keyframes blinker { 50% { opacity: 0; } }
+
+    .glitch-text { color: #ff4655; font-size: 35px; text-align: center; margin: 0; }
+
+    .auth-tag {
+        text-align: center;
+        color: #00ff00; /* Цвет хакерского терминала */
+        font-family: 'Courier New', monospace;
+        font-size: 11px; /* Уменьшили размер */
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-top: 15px;
+        opacity: 0.8;
+        text-transform: uppercase;
+        
+        /* Эффект свечения */
+        text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        
+        /* Анимация появления */
+        overflow: hidden;
+        border-right: 2px solid #00ff00;
+        white-space: nowrap;
+        margin: 15px auto 0;
+        width: fit-content;
+        animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
+    }
+
+    /* Анимация печати */
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+
+    /* Мигающий курсор в конце */
+    @keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: #00ff00; }
+    }
+</style>
+
+<script>
+    // Маска для номера карты (пробелы каждые 4 цифры)
+    document.getElementById('card_num').addEventListener('input', function (e) {
+        let v = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        let matches = v.match(/\d{4,16}/g);
+        let match = matches && matches[0] || '';
+        let parts = [];
+        for (let i=0, len=match.length; i<len; i+=4) {
+            parts.push(match.substring(i, i+4));
+        }
+        if (parts.length) {
+            e.target.value = parts.join(' ');
+        } else {
+            e.target.value = v;
+        }
+    });
+
+    // Маска для даты (MM/YY)
+    document.getElementById('exp_date').addEventListener('input', function (e) {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length >= 2) e.target.value = v.slice(0,2) + '/' + v.slice(2,4);
+    });
+</script>
+{% endblock %}

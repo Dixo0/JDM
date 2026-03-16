@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="success-viewport">
+    <div class="terminal-frame">
+        <div class="scanline"></div>
+
+        <div class="status-header approved">
+            <h1 class="orbitron glitch" data-text="TRANSACTION_SUCCESS">TRANSACTION_SUCCESS</h1>
+            <div class="stamp">PAID</div>
+        </div>
+
+        <div class="receipt-body">
+            <div class="receipt-line">
+                <span>PILOT_ID:</span>
+                <span class="dots"></span>
+                <span>{{ user.username|upper }}</span>
+            </div>
+            <div class="receipt-line">
+                <span>ORDER_NUM:</span>
+                <span class="dots"></span>
+                <span>#{{ order.id|stringformat:"06d" }}</span>
+            </div>
+            <div class="receipt-line">
+                <span>ASSET_UNIT:</span>
+                <span class="dots"></span>
+                <span>{{ order.car.brand|upper }} {{ order.car.model_name|upper }}</span>
+            </div>
+            <div class="receipt-line">
+                <span>STATUS:</span>
+                <span class="dots"></span>
+                <span class="green-text">DEPOSIT_CONFIRMED</span>
+            </div>
+            
+            <hr class="nismo-hr">
+            
+            <div class="receipt-line total">
+                <span>TOTAL_DEBIT:</span>
+                <span class="dots"></span>
+                <span class="nismo-red">50,000 ¥</span>
+            </div>
+        </div>
+
+        <div class="action-footer">
+            <a href="{% url 'profile' %}" class="nismo-btn-link">BACK_TO_PROFILE</a>
+            <p class="auto-redirect-msg">Secure session will terminate automatically...</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .success-viewport {
+        background: #000;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 80px; /* Отступ от хедера */
+    }
+
+    .terminal-frame {
+        background: #080808;
+        border: 1px solid #1a1a1a;
+        padding: 50px;
+        width: 100%;
+        max-width: 500px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 50px rgba(0, 255, 0, 0.05);
+    }
+
+    .status-header { text-align: center; margin-bottom: 40px; }
+    .status-header h1 { 
+        color: #00ff00; 
+        font-size: 24px; 
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+
+    /* Красная печать PAID */
+    .stamp {
+        border: 4px solid #ff4655;
+        color: #ff4655;
+        display: inline-block;
+        padding: 5px 15px;
+        font-size: 28px;
+        font-weight: 900;
+        transform: rotate(-20deg);
+        position: absolute;
+        top: 30px; 
+        right: 30px;
+        opacity: 0.6;
+        font-family: 'Orbitron';
+        pointer-events: none;
+    }
+
+    .receipt-body { font-family: 'Courier New', monospace; }
+    .receipt-line { display: flex; justify-content: space-between; margin: 15px 0; color: #888; }
+    .dots { flex-grow: 1; border-bottom: 1px dotted #333; margin: 0 10px; position: relative; top: -4px; }
+    
+    .green-text { color: #00ff00; }
+    .nismo-red { color: #ff4655; font-weight: bold; }
+    .total { font-size: 20px; color: #fff !important; }
+
+    .nismo-hr { border: 0; border-top: 1px solid #222; margin: 30px 0; }
+    
+    .action-footer { text-align: center; margin-top: 40px; }
+    
+    /* Кнопка в стиле Nismo */
+    .nismo-btn-link {
+        display: inline-block;
+        padding: 15px 40px;
+        background: #ff4655;
+        color: #fff;
+        text-decoration: none;
+        font-family: 'Orbitron';
+        font-weight: bold;
+        clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        transition: 0.3s;
+    }
+
+    .nismo-btn-link:hover {
+        background: #fff;
+        color: #000;
+        transform: scale(1.05);
+    }
+
+    .scanline {
+        width: 100%;
+        height: 100px;
+        z-index: 10;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 255, 0, 0.02) 50%, rgba(0, 0, 0, 0) 100%);
+        opacity: 0.1;
+        position: absolute;
+        bottom: 100%;
+        animation: scanline 6s linear infinite;
+    }
+
+    @keyframes scanline {
+        0% { bottom: 100%; }
+        100% { bottom: -100%; }
+    }
+</style>
+{% endblock %}

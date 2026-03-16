@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="main-wrapper"> 
+    <header class="top-garage-header">
+        <h1 class="glitch-text">LEGENDARY GARAGE</h1>
+    </header>
+
+    <section class="garage-layout">
+        <aside class="filter-sidebar">
+            <form method="GET" action="{% url 'garage' %}" class="gothic-form">
+                <div class="filter-group">
+                    <label>MAKE</label>
+                    <select name="brand">
+                        <option value="">ALL BRANDS</option>
+                        <option value="Nissan" {% if request.GET.brand == 'Nissan' %}selected{% endif %}>NISSAN</option>
+                        <option value="Toyota" {% if request.GET.brand == 'Toyota' %}selected{% endif %}>TOYOTA</option>
+                        <option value="Ferrari" {% if request.GET.brand == 'Ferrari' %}selected{% endif %}>FERRARI</option>
+                        <option value="Subaru" {% if request.GET.brand == 'Subaru' %}selected{% endif %}>SUBARU</option>
+                        <option value="Honda" {% if request.GET.brand == 'Honda' %}selected{% endif %}>HONDA</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>PRICE RANGE</label>
+                    <div class="price-display">
+                        <span id="price-min-val">$0</span> — <span id="price-max-val">$10kk</span>
+                    </div>
+                    
+                    <div class="dual-range-slider">
+                        <div id="slider-range" class="jdm-slider" 
+                             data-start-min="{{ request.GET.p_min|default:0 }}" 
+                             data-start-max="{{ request.GET.p_max|default:10000000 }}">
+                        </div>
+                        <input type="hidden" name="p_min" id="p_min_input">
+                        <input type="hidden" name="p_max" id="p_max_input">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>DRIVETRAIN</label>
+                    <select name="drive">
+                        <option value="">ALL DRIVE</option>
+                        <option value="AWD" {% if request.GET.drive == 'AWD' %}selected{% endif %}>AWD</option>
+                        <option value="RWD" {% if request.GET.drive == 'RWD' %}selected{% endif %}>RWD</option>
+                        <option value="FWD" {% if request.GET.drive == 'FWD' %}selected{% endif %}>FWD</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>POWER UNIT</label>
+                    <select name="engine" onchange="this.form.submit()"> <option value="">ALL ENGINES</option>
+                        <option value="RB26" {% if request.GET.engine == 'RB26' %}selected{% endif %}>RB26DETT</option>
+                        <option value="2JZ" {% if request.GET.engine == '2JZ' %}selected{% endif %}>2JZ-GTE</option>
+                        <option value="SR20" {% if request.GET.engine == 'SR20' %}selected{% endif %}>SR20DET</option>
+                        <option value="EJ20" {% if request.GET.engine == 'EJ20' %}selected{% endif %}>EJ207 / EJ257</option>
+                        <option value="4G63" {% if request.GET.engine == '4G63' %}selected{% endif %}>4G63T (EVO)</option>
+                        <option value="13B" {% if request.GET.engine == '13B' %}selected{% endif %}>13B-REW (Rotary)</option>
+                        <option value="F20C" {% if request.GET.engine == 'F20C' %}selected{% endif %}>F20C / F22C</option>
+                        <option value="F120" {% if request.GET.engine == 'F120' %}selected{% endif %}>Tipo F120 (F40)</option>
+                        <option value="F22C1" {% if request.GET.engine == 'F22C1' %}selected{% endif %}>F22C1</option>  
+                        <option value="S20" {% if request.GET.engine == 'S20' %}selected{% endif %}>S20</option>
+                        <option value="4A-GE" {% if request.GET.engine == '4A-GE' %}selected{% endif %}>4A-GE Blue Top</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>GEARBOX</label>
+                    <select name="transmission">
+                        <option value="">ALL TYPES</option>
+                        <option value="Manual" {% if request.GET.transmission == 'Manual' %}selected{% endif %}>MANUAL</option>
+                        <option value="Auto" {% if request.GET.transmission == 'Auto' %}selected{% endif %}>AUTO</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="apply-btn">TUNE SEARCH</button>
+            </form>
+        </aside>
+
+        <div class="garage-content">
+            <div class="car-grid">
+                {% for car in cars %}
+                <a href="{% url 'car_detail' car.pk %}" class="wide-card">
+                    <div class="card-image-side">
+                        {% if car.image_preview %}
+                            <img src="{{ car.image_preview.url }}" class="img-front" alt="Front">
+                        {% endif %}
+                        {% if car.image_preview_2 %}
+                            <img src="{{ car.image_preview_2.url }}" class="img-back" alt="Back">
+                        {% else %}
+                            <img src="{{ car.image_preview.url }}" class="img-back" style="filter: brightness(0.3);">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="card-info-side">
+                        <div class="tech-blueprint-bg">
+                            <div class="kanji-decor">速度</div>
+                        </div>
+                        <div class="info-header">
+                            <span class="brand-tag">{{ car.brand }}</span>
+                            <h2 class="model-name">{{ car.model_name }}</h2>
+                        </div>
+                        <div class="card-stats">
+                            <span class="year-badge">{{ car.year }}</span>
+                            <span class="engine-code">{{ car.engine }}</span>
+                        </div>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="no-results-message" style="grid-column: 1/-1; text-align: center; padding: 100px 20px;">
+                    <h2 style="color: #ff0000; font-family: 'Gothic', sans-serif;">ТАКОГО АППАРАТА В БАЗЕ НЕТ</h2>
+                    <p style="color: #666;">Попробуй ослабить тюнинг фильтров.</p>
+                    <a href="{% url 'garage' %}" class="apply-btn" style="display: inline-block; margin-top: 20px; text-decoration: none;">СБРОСИТЬ</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.js"></script>
+<script src="{% static 'js/slider_config.js' %}"></script>
+{% endblock %}

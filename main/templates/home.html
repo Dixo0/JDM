@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .video-bg { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1; filter: brightness(0.4); object-fit: cover; }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="{% static 'videos/hero.mp4' %}" type="video/mp4">
+    </video>
+    <div class="hero">
+        <h1 style="font-size: 80px; letter-spacing: 15px;">JDM LEGENDS</h1>
+        <a href="{% url 'garage' %}" class="order-btn">GARAGE</a>
+    </div>
+</body>
+</html>

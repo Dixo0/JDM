@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="detail-container">
+    <div id="canvas-container">
+        <div id="loader-line"></div> 
+        </div>
+
+    <div class="mfd-wrapper">
+        
+        <div class="spec-header">
+            <div class="brand-line">
+                <h1>{{ car.brand }} <span>{{ car.model_name }}</span></h1>
+                <div class="year-badge">{{ car.year }}</div>
+            </div>
+            <div class="system-status">SYSTEM: ONLINE</div>
+        </div>
+
+        <hr class="mfd-divider">
+
+        <div class="specs-grid">
+            <div class="spec-item highlight">
+                <label>ENGINE UNIT</label>
+                <p>{{ car.engine }}</p>
+                <div class="scan-line"></div>
+            </div>
+            <div class="spec-item">
+                <label>DRIVE TYPE</label>
+                <p>{{ car.drive_type }}</p>
+            </div>
+            <div class="spec-item">
+                <label>TRANSMISSION</label>
+                <p>{{ car.transmission|default:"MANUAL" }}</p>
+            </div>
+            <div class="spec-item">
+                <label>CHASSIS</label>
+                <p>{{ car.model_name|slice:":3"|upper }}</p>
+            </div>
+        </div>
+
+        <div class="info-content-box">
+            <div class="box-header">
+                <span class="dot"></span> HISTORY & SPECIFICATIONS
+            </div>
+            <div class="text-block">
+                {{ car.description|linebreaks }}
+            </div>
+        </div>
+
+        <div class="action-area">
+            {% if user.is_authenticated %}
+                <a href="#" class="order-btn" onclick="event.preventDefault(); openOrderChat('{{ car.brand }} {{ car.model_name }}', '{{ car.id }}')">
+                    <span class="btn-text">ORDER VIA BOT</span>
+                    <span class="btn-glitch"></span>
+                </a>
+            {% else %}
+                <div class="access-denied-box">
+                    <div class="warning-header">
+                        <span class="warning-icon">⚠</span>
+                        <p class="system-status">CRITICAL_ERROR: UNAUTHORIZED_ACCESS</p>
+                    </div>
+                    <p class="mfd-label">COMMUNICATION_LINK IS OFFLINE. ENCRYPTED PROTOCOLS REQUIRE PILOT_ID TO INITIALIZE ORDER.</p>
+                    <div class="auth-redirect">
+                        <a href="{% url 'register' %}" class="order-btn secondary">
+                            INITIALIZE_PILOT_ID
+                        </a>
+                        <p class="sub-text">ALREADY REGISTERED? <a href="{% url 'login' %}">LOGIN_SYSTEM</a></p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js",
+    "three/examples/jsm/controls/OrbitControls.js": "https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js",
+    "three/examples/jsm/loaders/EXRLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/EXRLoader.js"
+  }
+}
+</script>
+
+<script>
+    // Глобальные переменные для main.js
+    window.modelUrl = "{{ car.model_3d.url|default:'' }}";
+    window.hdriUrl = "{% static 'textures/garage_2k.exr' %}";
+</script>
+
+<script>
+function openOrderChat(carName, carId) {
+    // 1. Находим элементы чата (которые в base.html)
+    const win = document.getElementById('chat-window');
+    const input = document.getElementById('chat-input');
+    
+    if (!win || !input) {
+        console.error("Чат не найден в base.html!");
+        return;
+    }
+
+    // 2. Показываем окно чата
+    win.classList.remove('chat-hidden');
+    
+    // 3. Формируем сообщение
+    input.value = `Запрос на заказ: ${carName} (ID: ${carId}). Привет, хочу обсудить детали!`;
+    
+    // 4. Фокусируемся на поле ввода, чтобы юзер мог сразу нажать Enter
+    input.focus();
+
+    // 5. Вызываем загрузку истории (чтобы чат проснулся)
+    if (typeof loadHistory === 'function') {
+        loadHistory();
+    }
+}
+</script>
+
+<script type="module" src="{% static 'js/main.js' %}"></script>
+{% endblock %}
